@@ -4,37 +4,41 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { GitCommit, RotateCcw, Clock } from "lucide-react"
-
-const deploymentHistory = [
-  {
-    id: "v1.2.3",
-    commit: "abc123f",
-    message: "Add new landing page design",
-    timestamp: "2 hours ago",
-    status: "active",
-  },
-  {
-    id: "v1.2.2",
-    commit: "def456a",
-    message: "Fix mobile responsive issues",
-    timestamp: "1 day ago",
-    status: "previous",
-  },
-  {
-    id: "v1.2.1",
-    commit: "ghi789b",
-    message: "Update API endpoints",
-    timestamp: "3 days ago",
-    status: "previous",
-  },
-]
+import { useGitHub } from "./github-context"
 
 export function VersionControl() {
+  const { commits, selectedRepo } = useGitHub()
+
+  const deploymentHistory = commits.length > 0 ? commits : [
+    {
+      id: "v1.2.3",
+      commit: "abc123f",
+      message: "Add new landing page design",
+      timestamp: "2 hours ago",
+      status: "active",
+    },
+    {
+      id: "v1.2.2",
+      commit: "def456a",
+      message: "Fix mobile responsive issues",
+      timestamp: "1 day ago",
+      status: "previous",
+    },
+    {
+      id: "v1.2.1",
+      commit: "ghi789b",
+      message: "Update API endpoints",
+      timestamp: "3 days ago",
+      status: "previous",
+    },
+  ]
   return (
     <Card>
       <CardHeader>
         <CardTitle>Version Control</CardTitle>
-        <CardDescription>Deployment history and rollback options</CardDescription>
+        <CardDescription>
+          {selectedRepo ? `Deployment history for ${selectedRepo}` : "Deployment history and rollback options"}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
